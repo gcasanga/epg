@@ -5,8 +5,9 @@
 !dummy.xml
 !dummy.tar.gz
 
-# Permitir el script de actualización y el workflow de GitHub Actions
+# Permitir el script de actualización, documentación y el workflow de GitHub Actions
 !actualiza_epg.py
+!README.md
 !.github/
 !.github/workflows/
 !.github/workflows/*.yml
