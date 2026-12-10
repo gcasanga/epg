@@ -1,9 +1,15 @@
-# Bloquear todo por defecto (scripts, xmls locales, etc.)
+# Bloquear todo por defecto (scripts locales, videos, xmls temporales, etc.)
 *
 
-# Solo permitir el archivo generado y su compresión
+# Permitir el archivo generado y su compresión
 !dummy.xml
 !dummy.tar.gz
+
+# Permitir el script de actualización y el workflow de GitHub Actions
+!actualiza_epg.py
+!.github/
+!.github/workflows/
+!.github/workflows/*.yml
 
 # Permitir el gitignore para que Git sepa qué filtrar
 !.gitignore

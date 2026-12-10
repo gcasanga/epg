@@ -1,0 +1,35 @@
+name: Actualizar EPG mensualmente
+
+on:
+  schedule:
+    # El día 1 de cada mes a las 08:00 UTC
+    - cron: '0 8 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-epg:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Actualizar fechas en dummy.xml
+        run: python3 actualiza_epg.py
+
+      - name: Comprimir dummy.xml en dummy.tar.gz
+        run: tar -czf dummy.tar.gz dummy.xml
+
+      - name: Commit y push de los cambios
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dummy.xml dummy.tar.gz
+          if ! git diff --cached --quiet; then
+            git commit -m "Auto-update EPG (monthly): $(date -u +'%Y-%m-%d %H:%M:%S UTC')"
+            git push
+          else
+            echo "Sin cambios en EPG."
+          fi
