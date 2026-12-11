@@ -13,5 +13,3 @@ Las fechas de los programas se actualizan automáticamente mediante **GitHub Act
 ## Notas importantes del repositorio
 
 - **Idioma:** este EPG es **en español**.
-- **Cuenta personal obligatoria (`gcasanga`):** este es un repositorio personal. **Nunca hacer push ni trabajar con la cuenta de trabajo (`gcasanga_align`)**; usar siempre la cuenta personal **`gcasanga`**.
-  - Si trabajas desde local con GitHub CLI (`gh`), asegúrate de tener activa la cuenta personal (`unset GITHUB_TOKEN && gh auth switch --user gcasanga`) antes de hacer `git push`.
